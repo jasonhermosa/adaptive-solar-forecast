@@ -94,12 +94,24 @@ class AdaptiveSolarForecastCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         load_by_hour: dict[int, list[float]] = defaultdict(list)
         for row in history[solar_entity]:
             if row.get("mean") is not None:
-                solar_by_hour[dt_util.as_local(row["start"]).hour].append(
+                start_value = row["start"]
+                start_time = (
+                    dt_util.utc_from_timestamp(start_value)
+                    if isinstance(start_value, (int, float))
+                    else start_value
+                )
+                solar_by_hour[dt_util.as_local(start_time).hour].append(
                     max(0.0, row["mean"])
                 )
         for row in history.get(load_entity, []):
             if row.get("mean") is not None:
-                load_by_hour[dt_util.as_local(row["start"]).hour].append(
+                start_value = row["start"]
+                start_time = (
+                    dt_util.utc_from_timestamp(start_value)
+                    if isinstance(start_value, (int, float))
+                    else start_value
+                )
+                load_by_hour[dt_util.as_local(start_time).hour].append(
                     max(0.0, row["mean"])
                 )
 
