@@ -1,0 +1,20 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Adaptive solar forecast",
+        "description": "Build an hourly solar and surplus forecast from local history, weather, and sun times.",
+        "data": {
+          "name": "Name",
+          "solar_power_entity": "Solar power entity",
+          "home_load_entity": "Home load entity",
+          "weather_entity": "Weather entity",
+          "history_days": "History days"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Adaptive solar forecast is already configured."
+    }
+  }
+}

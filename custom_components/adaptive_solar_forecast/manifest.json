@@ -1,0 +1,11 @@
+{
+  "domain": "adaptive_solar_forecast",
+  "name": "Adaptive Solar Forecast",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/jasonhermosa/adaptive-solar-forecast",
+  "issue_tracker": "https://github.com/jasonhermosa/adaptive-solar-forecast/issues",
+  "iot_class": "calculated",
+  "requirements": [],
+  "version": "0.1.0"
+}
